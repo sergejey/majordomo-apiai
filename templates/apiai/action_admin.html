@@ -11,37 +11,37 @@
   <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
    <div class="form-group">
     <label class="col-lg-3 control-label"[#if ERR_API_KEY#] style="color:red;font-weight:bold"[#endif#]>
-     Client access token:
+     <#LANG_APIAI_CLIENT_TOKEN#>:
     </label>
     <div class="col-lg-4"><input type="text" class="form-control" name="api_key" value="[#API_KEY#]"></div>
    </div>
    <div class="form-group">
     <label class="col-lg-3 control-label"[#if ERR_API_KEY#] style="color:red;font-weight:bold"[#endif#]>
-     Developer access token (optional):
+     <#LANG_APIAI_DEV_TOKEN#>:
     </label>
     <div class="col-lg-4"><input type="text" class="form-control" name="dev_api_key" value="[#DEV_API_KEY#]"></div>
    </div>
    <div class="form-group">
     <label class="col-lg-3 control-label">
-     Language:
+     <#LANG_APIAI_LANGUAGE#>:
     </label>
     <div class="col-lg-4">
      <select name="language" class="form-control">
-      <option value="pt-BR"[#if CONFIG_LANGUAGE="pt-BR"#] selected[#endif#]>Brazilian Portuguese</option>
-      <option value="zh-HK"[#if CONFIG_LANGUAGE="zh-HK"#] selected[#endif#]>Chinese (Cantonese)</option>
-      <option value="zh-CN"[#if CONFIG_LANGUAGE="zh-CN"#] selected[#endif#]>Chinese (Simplified)</option>
-      <option value="zh-TW"[#if CONFIG_LANGUAGE="zh-TW"#] selected[#endif#]>Chinese (Traditional)</option>
-      <option value="en"[#if CONFIG_LANGUAGE="en"#] selected[#endif#]>English</option>
-      <option value="nl"[#if CONFIG_LANGUAGE="nl"#] selected[#endif#]>Dutch</option>
-      <option value="de"[#if CONFIG_LANGUAGE="fr"#] selected[#endif#]>French</option>
-      <option value="de"[#if CONFIG_LANGUAGE="de"#] selected[#endif#]>German</option>
-      <option value="it"[#if CONFIG_LANGUAGE="it"#] selected[#endif#]>Italian</option>
-      <option value="ja"[#if CONFIG_LANGUAGE="ja"#] selected[#endif#]>Japanese</option>
-      <option value="ko"[#if CONFIG_LANGUAGE="ko"#] selected[#endif#]>Korean</option>
-      <option value="pt"[#if CONFIG_LANGUAGE="pt"#] selected[#endif#]>Portuguese</option>
-      <option value="ru"[#if CONFIG_LANGUAGE="ru"#] selected[#endif#]>Russian</option>
-      <option value="es"[#if CONFIG_LANGUAGE="es"#] selected[#endif#]>Spanish</option>
-      <option value="uk"[#if CONFIG_LANGUAGE="uk"#] selected[#endif#]>Ukrainian</option>
+      <option value="pt-BR"[#if CONFIG_LANGUAGE="pt-BR"#] selected[#endif#]><#LANG_APIAI_LANG_PT_BR#></option>
+      <option value="zh-HK"[#if CONFIG_LANGUAGE="zh-HK"#] selected[#endif#]><#LANG_APIAI_LANG_ZH_HK#></option>
+      <option value="zh-CN"[#if CONFIG_LANGUAGE="zh-CN"#] selected[#endif#]><#LANG_APIAI_LANG_ZH_CN#></option>
+      <option value="zh-TW"[#if CONFIG_LANGUAGE="zh-TW"#] selected[#endif#]><#LANG_APIAI_LANG_ZH_TW#></option>
+      <option value="en"[#if CONFIG_LANGUAGE="en"#] selected[#endif#]><#LANG_APIAI_LANG_EN#></option>
+      <option value="nl"[#if CONFIG_LANGUAGE="nl"#] selected[#endif#]><#LANG_APIAI_LANG_NL#></option>
+      <option value="de"[#if CONFIG_LANGUAGE="fr"#] selected[#endif#]><#LANG_APIAI_LANG_FR#></option>
+      <option value="de"[#if CONFIG_LANGUAGE="de"#] selected[#endif#]><#LANG_APIAI_LANG_DE#></option>
+      <option value="it"[#if CONFIG_LANGUAGE="it"#] selected[#endif#]><#LANG_APIAI_LANG_IT#></option>
+      <option value="ja"[#if CONFIG_LANGUAGE="ja"#] selected[#endif#]><#LANG_APIAI_LANG_JA#></option>
+      <option value="ko"[#if CONFIG_LANGUAGE="ko"#] selected[#endif#]><#LANG_APIAI_LANG_KO#></option>
+      <option value="pt"[#if CONFIG_LANGUAGE="pt"#] selected[#endif#]><#LANG_APIAI_LANG_PT#></option>
+      <option value="ru"[#if CONFIG_LANGUAGE="ru"#] selected[#endif#]><#LANG_APIAI_LANG_RU#></option>
+      <option value="es"[#if CONFIG_LANGUAGE="es"#] selected[#endif#]><#LANG_APIAI_LANG_ES#></option>
+      <option value="uk"[#if CONFIG_LANGUAGE="uk"#] selected[#endif#]><#LANG_APIAI_LANG_UK#></option>
 
 
      </select>
@@ -50,21 +50,21 @@
 
    <div class="form-group">
     <label class="col-lg-3 control-label"[#if ERR_API_KEY#] style="color:red;font-weight:bold"[#endif#]>
-     Voice priority level:
+     <#LANG_APIAI_VOICE_PRIORITY#>:
     </label>
     <div class="col-lg-4"><input type="text" class="form-control" name="speak_priority" value="[#CONFIG_SPEAK_PRIORITY#]"></div>
    </div>
 
    <div class="form-group">
     <label class="col-lg-3 control-label"[#if ERR_API_KEY#] style="color:red;font-weight:bold"[#endif#]>
-     Client session timeout (seconds):
+     <#LANG_APIAI_SESSION_TIMEOUT#>:
     </label>
     <div class="col-lg-4"><input type="text" class="form-control" name="session_timeout" value="[#CONFIG_SESSION_TIMEOUT#]"></div>
    </div>
 
    <div class="form-group">
     <label class="col-lg-3 control-label">
-     Process 'input.unknown':
+     <#LANG_APIAI_PROCESS_UNKNOWN#>:
     </label>
     <div class="col-lg-4">
      <input type="radio" name="speak_unknown" value="1"[#if CONFIG_SPEAK_UNKNOWN="1"#] checked[#endif#]><#LANG_YES#>
@@ -74,7 +74,7 @@
 
    <div class="form-group">
     <div class="col-lg-offset-3 col-lg-4">
-     <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_UPDATE#></button>
+     <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_UPDATE#></button>
      <input type="hidden" name="view_mode" value="update_settings">
      <input type="hidden" name="mode" value="update">
     </div>
@@ -88,13 +88,13 @@
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
   <div class="form-group">
    <label class="col-lg-3 control-label"[#if ERR_TITLE#] style="color:red;font-weight:bold"[#endif#]>
-    Test Query:
+    <#LANG_APIAI_TEST_QUERY#>:
    </label>
    <div class="col-lg-4"><input type="text" class="form-control" name="message" value="[#MESSAGE#]"></div>
   </div>
   <div class="form-group">
    <div class="col-lg-offset-3 col-lg-4">
-    <button type="submit" name="subm" value="Submit" class="btn btn-primary">Test</button>
+    <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_APIAI_TEST#></button>
     <input type="hidden" name="mode" value="test">
    </div>
   </div>
@@ -107,10 +107,10 @@
 
 <ul class="nav nav-tabs">
   <li[#if VIEW_MODE="search_apiai_actions" || VIEW_MODE=""#] class="active"[#endif#]>
-   <a href="?view_mode=search_apiai_actions">Actions</a>
+   <a href="?view_mode=search_apiai_actions"><#LANG_APIAI_ACTIONS#></a>
   </li>
   <li[#if VIEW_MODE="search_apiai_entities"#] class="active"[#endif#]>
-   <a href="?view_mode=search_apiai_entities">Entities</a>
+   <a href="?view_mode=search_apiai_entities"><#LANG_APIAI_ENTITIES#></a>
   </li>
 </ul>
 

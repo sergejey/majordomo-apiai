@@ -8,6 +8,7 @@
  */
 //
 //
+include_once(dirname(__FILE__) . '/apiai_text.inc.php');
 class apiai extends module
 {
     /**
@@ -26,6 +27,17 @@ class apiai extends module
         $this->api_version     = "20170712";
         $this->checkInstalled();
     }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        return apiai_text($key, $default);
+    }
+
     /**
      * saveParams
      *
@@ -417,12 +429,12 @@ class apiai extends module
                 $code    = $rec['CODE'];
                 $data = eval($code);
                 if (!is_array($data)) {
-                    registerError('apiai', sprintf('Error in apiai "%s". Code: %s', $entity_name, $code));
+                    registerError('apiai', sprintf($this->t('APIAI_ERROR_CODE', 'Error in apiai "%s". Code: %s'), $entity_name, $code));
                     return;
                 }
             }
             catch (Exception $e) {
-                registerError('apiai', sprintf('Error in apiai "%s": ' . $e->getMessage(), $rec['TITLE']));
+                registerError('apiai', sprintf($this->t('APIAI_ERROR', 'Error in apiai "%s": %s'), $rec['TITLE'], $e->getMessage()));
                 return;
             }
         }
@@ -662,13 +674,13 @@ class apiai extends module
                 $code    = $rec['CODE'];
                 $success = eval($code);
                 if ($success === false) {
-                    registerError('apiai', sprintf('Error in apiai "%s". Code: %s', $rec['TITLE'], $code));
+                    registerError('apiai', sprintf($this->t('APIAI_ERROR_CODE', 'Error in apiai "%s". Code: %s'), $rec['TITLE'], $code));
                 }
 
                 return $success;
             }
             catch (Exception $e) {
-                registerError('apiai', sprintf('Error in apiai "%s": ' . $e->getMessage(), $rec['TITLE']));
+                registerError('apiai', sprintf($this->t('APIAI_ERROR', 'Error in apiai "%s": %s'), $rec['TITLE'], $e->getMessage()));
             }
         }
     }
