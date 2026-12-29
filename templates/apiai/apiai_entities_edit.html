@@ -35,9 +35,9 @@
 <div class="form-group">
         <div class="col-lg-offset-3 col-lg-8">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?view_mode=search_apiai_entities" class="btn btn-default "><#LANG_BACK#></a>
 <input type="hidden" name="id" value="<#ID#>">
